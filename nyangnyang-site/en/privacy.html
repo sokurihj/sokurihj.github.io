@@ -22,7 +22,7 @@
 <div class="legal-tabs"><span class="pill solid">Privacy Notice</span><a class="pill" href="terms.html">Terms of Service</a></div>
 <div class="legal-tabs"><a class="pill" lang="ko" hreflang="ko" href="../privacy.html">한국어</a><span class="pill solid" lang="en">English</span><a class="pill" lang="ja" hreflang="ja" href="../ja/privacy.html">日本語</a></div>
 <h1>Meow Shelf Privacy Notice</h1>
-<p>Effective December 1, 2026 (announced November 24, 2026). Until then, the previous version applies (effective November 24, 2026; see the revision history). However, the details on AI character drafts, purchase verification (RevenueCat) and likes without signing in apply from the day the app update that includes those features is released.</p>
+<p>Effective December 8, 2026 (announced December 1, 2026). Until then, the previous version applies (effective December 1, 2026; see the revision history). However, the details on reading music apply from the day the app update that includes that feature is released.</p>
 <p>This is the English version of our privacy policy, prepared for users outside Korea. If it conflicts with the Korean version, the Korean version prevails, except where the law of your country of residence requires otherwise.</p>
 
 <h2>At a glance</h2>
@@ -56,6 +56,7 @@
 <tr><td>Photos</td><td>Pictures you take or pick from your library to capture a passage.</td><td>Your device only</td></tr>
 <tr><td>Purchase verification</td><td>An anonymous customer number created by RevenueCat, your store purchase records (transaction ID, product, purchase date, price and currency, store country) and device and connection information (OS and app version, language and region settings, IP address). We never receive your card or bank details. The app also remembers a &ldquo;purchase completed&rdquo; flag on your device so paid features work offline.</td><td>RevenueCat (USA); the flag on your device only</td></tr>
 <tr><td>AI character drafts (paid, optional)</td><td>The anonymous customer number and the day&rsquo;s request count, used to limit daily use. See &ldquo;AI character drafts&rdquo; below.</td><td>Our server, deleted after three days</td></tr>
+<tr><td>Reading music</td><td>When the app opens its Home screen, it fetches the list of downloadable tracks and their artwork, and when you pick a track it downloads the audio file, from our storage on Cloudflare R2 (Cloudflare, Inc.). As with any internet request, Cloudflare receives your IP address and connection details such as the time of the request. No email, account identifier, nickname or device number is sent, and we do not store these connection records or analyse them per user. Downloaded tracks stay on your device and can be removed in Settings. With no internet connection nothing is sent, and the tracks built into the app still play.</td><td>Not stored by us; downloaded tracks on your device only</td></tr>
 </tbody>
 </table>
 <p>We do not use analytics, advertising or crash-reporting tools. Purchase verification is described under &ldquo;Paid features&rdquo; below. Apart from that, the only thing recorded automatically is on Android: when you ask the app to recognise text, it sends a random device number it generated itself, and our server keeps that number with the day&rsquo;s request count for three days to limit abuse, then deletes it. It is not linked to your email, nickname, photos or account, is not used for advertising or tracking, and changes if you reinstall the app. Also on Android, when on-device text recognition is used, Google ML Kit does not send the photo or the recognised text, but it may send Google diagnostic and usage data: device information (manufacturer, model, OS version), app information (package name, version), a per-installation identifier that is not meant to identify you or your device, performance metrics and error codes. Google handles this data under its own privacy policy. iOS does neither. How to object: this data is sent only when you use photo text recognition on Android. If you don&rsquo;t want it sent, type your quote in yourself instead of using recognition; nothing is sent and every other feature works as usual. Any device number already on our server is deleted automatically after three days. We do not process special categories of personal data (Art. 9 GDPR) on purpose. Quotes and notes are free text that you write yourself, so please do not enter sensitive information you don&rsquo;t want stored.</p>
@@ -102,6 +103,7 @@
 <tr><td>Limiting daily AI character drafts per customer</td><td>Legitimate interests (Art. 6(1)(f)) — preventing abuse and keeping the cost of the service under control</td></tr>
 <tr><td>Storing likes from users who are not signed in (anonymous account)</td><td>Legitimate interests (Art. 6(1)(f)) — letting you like posts without creating an account</td></tr>
 <tr><td>Replying to email you send us and keeping a record of support requests</td><td>Legitimate interests (Art. 6(1)(f)) — answering your request and being able to handle later purchase or bug questions</td></tr>
+<tr><td>Showing the downloadable reading music and sending the tracks you pick (Cloudflare)</td><td>Contract (Art. 6(1)(b)) — the reading music feature; fetching the current track list when the app opens relies on legitimate interests (Art. 6(1)(f)) in keeping that list up to date</td></tr>
 </tbody>
 </table>
 <p>Giving us your account data is voluntary. Without it you cannot use sign-in, backup or the public feed, but everything else works.</p>
@@ -115,6 +117,7 @@
 <tr><td>RevenueCat, Inc. (processor; USA)</td><td>Verifying and restoring in-app purchases, keeping purchase records</td><td>The anonymous customer number, store purchase records and device and connection information described in Section 2</td></tr>
 <tr><td>Anthropic, PBC (USA)</td><td>Claude API for AI character drafts</td><td>Only the book&rsquo;s title, author, ISBN and category and the app language, through our Supabase server function. No identifier of you is sent.</td></tr>
 <tr><td>Google LLC (processor)</td><td>Google Cloud Vision for Android text recognition; Google Books for book title search when Rakuten Books or Open Library does not respond, and for finding a cover for a book added without one; Google sign-in; Gmail for receiving and storing email you send us</td><td>The photo or search term; for sign-in, the data Google handles as an identity provider; your email address and message</td></tr>
+<tr><td>Cloudflare, Inc. (processor; USA)</td><td>Cloudflare R2 storage for reading music: storing and delivering the track list, artwork and audio files</td><td>Your IP address and connection details when the app fetches them</td></tr>
 <tr><td>Rakuten Group, Inc. (Japan)</td><td>Rakuten Books API for book title search when the app language is Japanese</td><td>The search term, through our Supabase server function</td></tr>
 <tr><td>Apple Inc.</td><td>Sign in with Apple; App Store payments</td><td>As described in Apple&rsquo;s privacy policy</td></tr>
 <tr><td>Google Play</td><td>Payments on Android</td><td>As described in Google&rsquo;s privacy policy</td></tr>
@@ -144,6 +147,7 @@
 <li><strong>Supabase, Inc. (USA):</strong> your data is stored in Seoul, but Supabase staff in the USA may access the servers remotely for operations and fault handling. This transfer relies on the Standard Contractual Clauses incorporated in Supabase&rsquo;s data processing addendum.</li>
 <li><strong>Google LLC (USA and other countries where Google has data centres):</strong> used for Android text recognition, Japanese-language book search, and email you send us (Gmail). This relies on the Standard Contractual Clauses incorporated in Google&rsquo;s data processing terms.</li>
 <li><strong>RevenueCat, Inc. (USA):</strong> receives the anonymous customer number, store purchase records and device and connection information to verify purchases. This transfer relies on the Standard Contractual Clauses incorporated in RevenueCat&rsquo;s data processing addendum.</li>
+<li><strong>Cloudflare, Inc. (USA):</strong> delivers reading music from data centres near you, which may be outside your country. It receives only your IP address and connection details. This transfer relies on the Standard Contractual Clauses incorporated in Cloudflare&rsquo;s data processing addendum.</li>
 <li><strong>Anthropic, PBC (USA):</strong> receives only book information (title, author, ISBN, category) and the app language. No data identifying you is sent.</li>
 <li><strong>Open Library / Internet Archive (USA):</strong> receives only the search term or ISBN and your IP address. No account data is sent.</li>
 </ul>
@@ -158,6 +162,7 @@
 <tr><td>Feed posts, likes, reports, blocks</td><td>Until you unpublish or delete your account; deleted immediately</td></tr>
 <tr><td>Photos, reading time, finished-book and cat records (including ratings and reviews), purchase flag</td><td>Only on your device. They disappear when you delete them in the app or uninstall it.</td></tr>
 <tr><td>Anonymous customer number and purchase records (RevenueCat)</td><td>Until our contract with RevenueCat ends, or deleted without delay if you ask us</td></tr>
+<tr><td>Connection details when downloading reading music</td><td>Not stored by us. Any records Cloudflare keeps for security and operations follow Cloudflare&rsquo;s privacy policy</td></tr>
 <tr><td>Anonymous customer number and daily request count (AI character drafts)</td><td>Deleted three days after the day recorded</td></tr>
 <tr><td>Anonymous account and likes (without signing in)</td><td>A like is deleted immediately when you remove it. The anonymous account and remaining likes are kept until the public feed is discontinued (after you uninstall the app, the same account cannot be reached again).</td></tr>
 <tr><td>Photos sent for Android text recognition</td><td>Not stored; discarded after each request</td></tr>
@@ -209,6 +214,7 @@
 <li>November 8, 2026 — The page count and category filled in when a book is added now come from the National Library of Korea bibliographic API (Google Books if it has no page count) instead of Aladin (announced November 1, 2026).</li>
 <li>November 24, 2026 — Added the Android progress notification while reading, the Alarms &amp; reminders permission, and the notification permission request when starting without a target time on Android (announced November 17, 2026).</li>
 <li>December 1, 2026 — Added AI character drafts (Anthropic Claude; only book information is sent), purchase verification by RevenueCat (anonymous customer number, purchase records, transfer to the USA), anonymous accounts for likes without signing in, and notes on ratings, reviews and on-device tag suggestions (announced November 24, 2026).</li>
+<li>December 8, 2026 — Added reading music delivered from Cloudflare R2 (connection details sent, processor, international transfer) (announced December 1, 2026).</li>
 </ul>
 </article>
 <footer class="foot"><span>© 2026 NyangBit</span><a href="mailto:sokurihj@gmail.com">sokurihj@gmail.com</a></footer>
