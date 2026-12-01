@@ -22,12 +22,12 @@
 <div class="legal-tabs"><span class="pill solid">Privacy Notice</span><a class="pill" href="terms.html">Terms of Service</a></div>
 <div class="legal-tabs"><a class="pill" lang="ko" hreflang="ko" href="../privacy.html">한국어</a><span class="pill solid" lang="en">English</span><a class="pill" lang="ja" hreflang="ja" href="../ja/privacy.html">日本語</a></div>
 <h1>Meow Shelf Privacy Notice</h1>
-<p>Effective December 8, 2026 (announced December 1, 2026). Until then, the previous version applies (effective December 1, 2026; see the revision history). However, the details on reading music apply from the day the app update that includes that feature is released.</p>
+<p>Effective December 8, 2026 (announced December 1, 2026). Until then, the previous version applies (effective December 1, 2026; see the revision history). However, the details on reading music apply from the day the app update that includes that feature is released, and the wider server backup (Section 2) applies from the effective date; the app does not upload it before then.</p>
 <p>This is the English version of our privacy policy, prepared for users outside Korea. If it conflicts with the Korean version, the Korean version prevails, except where the law of your country of residence requires otherwise.</p>
 
 <h2>At a glance</h2>
 <ul>
-<li><strong>What we collect:</strong> nothing is required. If you choose to sign in, we receive your email address, an account identifier and a nickname. If you sign in, we also back up your books, quotes, notes and wordbook entries.</li>
+<li><strong>What we collect:</strong> nothing is required. If you choose to sign in, we receive your email address, an account identifier and a nickname. If you sign in, we also back up all your records (books, quotes, notes, wordbook, reading status, ratings, reading time, cats, characters and so on), but never your photos.</li>
 <li><strong>What we don't do:</strong> no advertising, no analytics or tracking SDKs, no cookies, no selling of data. Photos are never stored on our servers. AI character drafts send only book information, never your records or account data.</li>
 <li><strong>Purchases:</strong> purchase verification is handled by RevenueCat with an anonymous customer number that is not linked to your sign-in, email or nickname.</li>
 <li><strong>Works without an account:</strong> adding books, saving quotes and notes, the reading timer and collecting cats all work on your device without signing in.</li>
@@ -47,12 +47,12 @@
 <thead><tr><th>Category</th><th>Data</th><th>Where it is stored</th></tr></thead>
 <tbody>
 <tr><td>Account (only if you sign in)</td><td>Email address and account identifier from Google or Apple, and the nickname you enter. If you use &ldquo;Hide My Email&rdquo; with Apple, we only receive Apple&rsquo;s anonymous relay address.</td><td>Our server</td></tr>
-<tr><td>Backup (only if you sign in)</td><td>Your books (title, author, ISBN and cover image address), and your quotes, notes and wordbook entries (the text, page number and note). Everything else, such as reading status, page counts, reading time and cats, stays on your device.</td><td>Our server</td></tr>
+<tr><td>Backup (only if you sign in)</td><td>All your records, so they can be restored on a new device or after reinstalling: books (including category, reading status, page counts and target date), quotes, notes and wordbook entries, reading time and target times, finished-book and cat records (including ratings and reviews), and characters and relationships. When the app goes to the background it uploads them as one bundle, and skips the upload if nothing has changed. We keep only the latest backup and the one before it; older ones are replaced. A random device number created by the app is stored with it to tell which device uploaded the backup; it is not linked to your email or device details. <strong>Photos are never uploaded</strong> (they are included only in the file you export yourself).</td><td>Our server</td></tr>
 <tr><td>Public feed posts (only if you publish)</td><td>Quote text, note, nickname, the book title and author as they were when you published, and the app language at that time. Likes, reports and blocks are also stored.</td><td>Our server</td></tr>
 <tr><td>Likes without signing in</td><td>You can like posts without signing in. The first time you do, the app creates a nameless anonymous account (a random account number) on our server and stores your likes under it. It holds no email, nickname or device information, can only be used for likes, and is not linked to your account if you sign in later.</td><td>Our server</td></tr>
 <tr><td>Letters you send (optional)</td><td>The text of a letter written in Settings &gt; Write a letter, plus the app version, the platform (iOS or Android) and the time it was sent. Letters can be sent without signing in; if you are signed in, the letter is linked to your account.</td><td>Our server</td></tr>
 <tr><td>Email you send us (optional)</td><td>Your email address, your message (and any attachments), and when you sent it.</td><td>Gmail (Google LLC)</td></tr>
-<tr><td>Reading time, target time, finished-book and cat records</td><td>Timer start and end times, the target time you set, books finished and cats collected, and the star rating and one-line review you leave on finished books.</td><td>Your device only</td></tr>
+<tr><td>Reading time, target time, finished-book and cat records</td><td>Timer start and end times, the target time you set, books finished and cats collected, and the star rating and one-line review you leave on finished books.</td><td>Your device (and our server as part of the backup, if you sign in)</td></tr>
 <tr><td>Photos</td><td>Pictures you take or pick from your library to capture a passage.</td><td>Your device only</td></tr>
 <tr><td>Purchase verification</td><td>An anonymous customer number created by RevenueCat, your store purchase records (transaction ID, product, purchase date, price and currency, store country) and device and connection information (OS and app version, language and region settings, IP address). We never receive your card or bank details. The app also remembers a &ldquo;purchase completed&rdquo; flag on your device so paid features work offline.</td><td>RevenueCat (USA); the flag on your device only</td></tr>
 <tr><td>AI character drafts (paid, optional)</td><td>The anonymous customer number and the day&rsquo;s request count, used to limit daily use. See &ldquo;AI character drafts&rdquo; below.</td><td>Our server, deleted after three days</td></tr>
@@ -83,7 +83,7 @@
 <li>If the AI does not know the book, Anthropic runs a web search using the title and author as the search terms.</li>
 <li>To check that you have purchased, the app sends the anonymous customer number (see &ldquo;Paid features&rdquo;) to our server function, which asks RevenueCat. To limit daily use and prevent abuse, our server records that number with the day&rsquo;s request count and deletes it three days later.</li>
 <li>The AI&rsquo;s result is stored on our server with the book information so it can be shown immediately the next time the same book is requested, including to other users. It contains nothing about who requested it.</li>
-<li>Only the characters you choose in the preview are saved, and they stay on your device like characters you enter yourself.</li>
+<li>Only the characters you choose in the preview are saved, and they are treated like characters you enter yourself (stored on your device and, if you sign in, included in the backup).</li>
 </ul>
 
 <h2>3. Purposes and legal bases (Art. 6 GDPR)</h2>
@@ -91,7 +91,7 @@
 <thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead>
 <tbody>
 <tr><td>Signing you in and keeping you signed in; showing your nickname</td><td>Contract (Art. 6(1)(b)) — providing the account you asked for</td></tr>
-<tr><td>Backing up and restoring your books, quotes, notes and wordbook</td><td>Contract (Art. 6(1)(b))</td></tr>
+<tr><td>Backing up and restoring all your records (except photos)</td><td>Contract (Art. 6(1)(b))</td></tr>
 <tr><td>Recognising text in your photos on Android</td><td>Contract (Art. 6(1)(b)) — the feature you request each time</td></tr>
 <tr><td>Limiting daily text recognition per device on Android (random device number)</td><td>Legitimate interests (Art. 6(1)(f)) — preventing abuse and keeping the cost of the service under control</td></tr>
 <tr><td>Looking up books by title or barcode (see Section 4)</td><td>Contract (Art. 6(1)(b))</td></tr>
@@ -158,9 +158,9 @@
 <thead><tr><th>Data</th><th>How long we keep it</th></tr></thead>
 <tbody>
 <tr><td>Account data and nickname</td><td>Until you delete your account; deleted immediately</td></tr>
-<tr><td>Backed-up books, quotes, notes and wordbook</td><td>Until you delete your account; deleted immediately</td></tr>
+<tr><td>Backed-up records (including the previous backup and the backup device number)</td><td>Until you delete your account; deleted immediately. The previous backup is replaced each time a new one is uploaded</td></tr>
 <tr><td>Feed posts, likes, reports, blocks</td><td>Until you unpublish or delete your account; deleted immediately</td></tr>
-<tr><td>Photos, reading time, finished-book and cat records (including ratings and reviews), purchase flag</td><td>Only on your device. They disappear when you delete them in the app or uninstall it.</td></tr>
+<tr><td>Photos, purchase flag, and all records if you do not sign in</td><td>Only on your device. They disappear when you delete them in the app or uninstall it.</td></tr>
 <tr><td>Anonymous customer number and purchase records (RevenueCat)</td><td>Until our contract with RevenueCat ends, or deleted without delay if you ask us</td></tr>
 <tr><td>Connection details when downloading reading music</td><td>Not stored by us. Any records Cloudflare keeps for security and operations follow Cloudflare&rsquo;s privacy policy</td></tr>
 <tr><td>Anonymous customer number and daily request count (AI character drafts)</td><td>Deleted three days after the day recorded</td></tr>
@@ -181,7 +181,7 @@
 <li>Delete individual books, quotes, notes and words</li>
 <li>Unpublish a feed post — Feed (withdraws consent for that post)</li>
 <li>Report a post or block a user — Feed</li>
-<li>Export all your data as a file (JSON text, <code>.nyang</code>) — Settings &gt; Back up your records</li>
+<li>Export all your data, including quote photos, as a file (a zip of JSON text and photos, <code>.nyang</code>) — Settings &gt; Back up your records</li>
 <li>Delete your account and all server-side data — Settings &gt; Delete account</li>
 </ul>
 <p>For anything else, email <a href="mailto:sokurihj@gmail.com">sokurihj@gmail.com</a>. We reply within <strong>one month</strong> (extendable by up to two further months for complex requests, in which case we tell you why). Requests are free unless they are manifestly unfounded or excessive.</p>
@@ -214,7 +214,7 @@
 <li>November 8, 2026 — The page count and category filled in when a book is added now come from the National Library of Korea bibliographic API (Google Books if it has no page count) instead of Aladin (announced November 1, 2026).</li>
 <li>November 24, 2026 — Added the Android progress notification while reading, the Alarms &amp; reminders permission, and the notification permission request when starting without a target time on Android (announced November 17, 2026).</li>
 <li>December 1, 2026 — Added AI character drafts (Anthropic Claude; only book information is sent), purchase verification by RevenueCat (anonymous customer number, purchase records, transfer to the USA), anonymous accounts for likes without signing in, and notes on ratings, reviews and on-device tag suggestions (announced November 24, 2026).</li>
-<li>December 8, 2026 — Added reading music delivered from Cloudflare R2 (connection details sent, processor, international transfer) (announced December 1, 2026).</li>
+<li>December 8, 2026 — Added reading music delivered from Cloudflare R2 (connection details sent, processor, international transfer); widened the backup for signed-in users to all records except photos (reading status, ratings, reading time, cats, characters and so on), keeping the previous backup and a backup device number; quote photos included in the exported file (announced December 1, 2026).</li>
 </ul>
 </article>
 <footer class="foot"><span>© 2026 NyangBit</span><a href="mailto:sokurihj@gmail.com">sokurihj@gmail.com</a></footer>
