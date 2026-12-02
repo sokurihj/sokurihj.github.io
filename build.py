@@ -207,8 +207,9 @@ def head(lang, title, desc, depth, path='', image=None, noindex=False):
     # 같은 페이지의 다른 언어판(hreflang)과 대표 주소(canonical) — 검색이 언어판을 한 묶음으로 보고, 공유 링크의 주소가 하나로 모인다
     url = f'{SITE}{PREFIX[lang]}{path}'
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PREFIX[l]}{path}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">\n'
-    # 카카오톡·인스타·X에 링크를 올릴 때 뜨는 카드. 앱 페이지는 1200x630 이미지(assets/og), 앱 아이콘만 있으면 작은 카드
-    share = (f'<meta property="og:image" content="{SITE}/{image}">\n<meta name="twitter:card" content="{"summary_large_image" if image.startswith("assets/og/") else "summary"}">\n' if image else '<meta name="twitter:card" content="summary">\n')
+    # 카카오톡·인스타·X·스레드에 링크를 올릴 때 뜨는 카드. 첫 화면·소개·냥냥서가는 1200x630 이미지(assets/og), 앱 아이콘만 있으면 작은 카드.
+    # twitter:image를 따로 두는 건 X가 og:image를 못 읽는 경우를 위해서다(둘 다 절대 주소)
+    share = (f'<meta property="og:image" content="{SITE}/{image}">\n<meta name="twitter:image" content="{SITE}/{image}">\n<meta name="twitter:card" content="{"summary_large_image" if image.startswith("assets/og/") else "summary"}">\n' if image else '<meta name="twitter:card" content="summary">\n')
     share += ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' if image and image.startswith('assets/og/') else '')
     hand = {'ko': 'Gowun+Batang:wght@700', 'ja': 'Zen+Old+Mincho:wght@700', 'en': 'Gowun+Batang:wght@700'}[lang]
     return f"""<!doctype html>
@@ -278,7 +279,7 @@ def write(path, html):
 for lang in LANGS:
     u = UI[lang]; base = '' if lang == 'ko' else f'{lang}/'
     # ── 첫 화면 ──
-    write(f'{base}index.html', head(lang, f"{u['studio']} — {u['home_h'].replace('<br>', ' ')}", u['home_p'], 0) + header(lang, '') + f"""<main class="home">
+    write(f'{base}index.html', head(lang, f"{u['studio']} — {u['home_h'].replace('<br>', ' ')}", u['home_p'], 0, image=f'assets/og/studio-{lang}.png') + header(lang, '') + f"""<main class="home">
   <h1 class="hero">{u['home_h']}</h1>
   <p class="hero-p">{u['home_p']}</p>
   <section id="apps" aria-label="{u['apps']}">
@@ -349,7 +350,7 @@ for lang in LANGS:
     app_pills = ''.join(f'<a class="pill" href="{PREFIX[lang]}{a["slug"]}/">{escape(a[lang]["name"])}</a>' for a in APPS if not a.get('hidden'))
     privacy = ''.join(f'<a href="{pick(a["legal"]["privacy"], lang)}">{escape(a[lang]["name"])}</a>' for a in APPS if 'privacy' in a['legal'] and not a.get('hidden'))
     ways = ''.join(f'<li><b>{escape(h)}</b><p>{escape(t)}</p></li>' for h, t in u['ways'])
-    write(f'{base}about/index.html', head(lang, f"{u['about_h']} · {u['studio']}", u['about_p'][0], 1, 'about/') + header(lang, 'about/') + f"""<main class="proj about">
+    write(f'{base}about/index.html', head(lang, f"{u['about_h']} · {u['studio']}", u['about_p'][0], 1, 'about/', f'assets/og/studio-{lang}.png') + header(lang, 'about/') + f"""<main class="proj about">
   <aside class="side">
     <h1 class="title">{u['studio']}</h1>
     <p class="kind">{u['about_kind']}</p>
