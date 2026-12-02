@@ -22,7 +22,7 @@
 <div class="legal-tabs"><span class="pill solid">Privacy Notice</span><a class="pill" href="terms.html">Terms of Service</a></div>
 <div class="legal-tabs"><a class="pill" lang="ko" hreflang="ko" href="../privacy.html">한국어</a><span class="pill solid" lang="en">English</span><a class="pill" lang="ja" hreflang="ja" href="../ja/privacy.html">日本語</a></div>
 <h1>Meow Shelf Privacy Notice</h1>
-<p>Effective December 8, 2026 (announced December 1, 2026). Until then, the previous version applies (effective December 1, 2026; see the revision history). However, the details on reading music apply from the day the app update that includes that feature is released, and the wider server backup (Section 2) applies from the effective date; the app does not upload it before then.</p>
+<p>Effective December 8, 2026 (announced December 1, 2026). Until then, the previous version applies (effective December 1, 2026; see the revision history). However, the details on reading music and on where book title searches are sent (Section 4) apply from the day the app update that includes that feature is released, and the wider server backup (Section 2) applies from the effective date; the app does not upload it before then.</p>
 <p>This is the English version of our privacy policy, prepared for users outside Korea. If it conflicts with the Korean version, the Korean version prevails, except where the law of your country of residence requires otherwise.</p>
 
 <h2>At a glance</h2>
@@ -118,7 +118,7 @@
 <tr><td>Anthropic, PBC (USA)</td><td>Claude API for AI character drafts</td><td>Only the book&rsquo;s title, author, ISBN and category and the app language, through our Supabase server function. No identifier of you is sent.</td></tr>
 <tr><td>Google LLC (processor)</td><td>Google Cloud Vision for Android text recognition; Google Books for book title search when Rakuten Books or Open Library does not respond, and for finding a cover for a book added without one; Google sign-in; Gmail for receiving and storing email you send us</td><td>The photo or search term; for sign-in, the data Google handles as an identity provider; your email address and message</td></tr>
 <tr><td>Cloudflare, Inc. (processor; USA)</td><td>Cloudflare R2 storage for reading music: storing and delivering the track list, artwork and audio files</td><td>Your IP address and connection details when the app fetches them</td></tr>
-<tr><td>Rakuten Group, Inc. (Japan)</td><td>Rakuten Books API for book title search when the app language is Japanese</td><td>The search term, through our Supabase server function</td></tr>
+<tr><td>Rakuten Group, Inc. (Japan)</td><td>Rakuten Books API for book title search when the search term contains Japanese characters (any app language), or for other search terms when the app language is Japanese</td><td>The search term, through our Supabase server function</td></tr>
 <tr><td>Apple Inc.</td><td>Sign in with Apple; App Store payments</td><td>As described in Apple&rsquo;s privacy policy</td></tr>
 <tr><td>Google Play</td><td>Payments on Android</td><td>As described in Google&rsquo;s privacy policy</td></tr>
 </tbody>
@@ -127,10 +127,10 @@
 <table>
 <thead><tr><th>Feature</th><th>What is sent</th><th>Sent to</th></tr></thead>
 <tbody>
-<tr><td>Book search by title (English app language)</td><td>The title or other search term</td><td>Open Library (Internet Archive, USA); if it does not respond, Google Books API (Google LLC, USA), through our Supabase server function</td></tr>
-<tr><td>Book search by title (Japanese app language)</td><td>The title or other search term</td><td>Rakuten Books API (Rakuten Group, Inc., Japan); if it does not respond, Google Books API (Google LLC, USA), both through our Supabase server function</td></tr>
+<tr><td>Book search by title, including when importing books from other apps &mdash; search term contains Korean (Hangul)</td><td>The title or other search term</td><td>Kakao book search API (Korea)</td></tr>
+<tr><td>Book search by title &mdash; search term contains Japanese (kana or kanji), in any app language</td><td>The title or other search term</td><td>Rakuten Books API (Rakuten Group, Inc., Japan); if it does not respond, Google Books API (Google LLC, USA), both through our Supabase server function</td></tr>
+<tr><td>Book search by title &mdash; other search terms (Latin letters, numbers, etc.)</td><td>The title or other search term</td><td>Korean app language: Kakao book search API and Open Library (Internet Archive, USA) together. English app language: Open Library; if it does not respond, Google Books API (Google LLC, USA), through our Supabase server function. Japanese app language: Rakuten Books API; if it does not respond, Google Books API (Google LLC, USA), both through our Supabase server function</td></tr>
 <tr><td>Finding a cover when a book is added without one</td><td>The book&rsquo;s title and author</td><td>Google Books API (Google LLC, USA), through our Supabase server function</td></tr>
-<tr><td>Book search by title (Korean app language)</td><td>The title or other search term</td><td>Kakao book search API (Korea)</td></tr>
 <tr><td>Barcode lookup, ISBN starting 978-4 (Japanese books)</td><td>The ISBN</td><td>National Diet Library of Japan search API; Open Library</td></tr>
 <tr><td>Barcode lookup, other foreign books</td><td>The ISBN</td><td>Open Library</td></tr>
 <tr><td>Barcode lookup, Korean books (ISBN starting 978-89 or 979-11), and a last attempt for any barcode not found elsewhere</td><td>The ISBN</td><td>Kakao book search API (Korea)</td></tr>
@@ -145,7 +145,7 @@
 <ul>
 <li><strong>To us (Republic of Korea):</strong> we are based in Korea, so data from users in the EEA reaches us there. The European Commission has found that Korea provides an adequate level of data protection (Implementing Decision (EU) 2022/254), so no further safeguard is required.</li>
 <li><strong>Supabase, Inc. (USA):</strong> your data is stored in Seoul, but Supabase staff in the USA may access the servers remotely for operations and fault handling. This transfer relies on the Standard Contractual Clauses incorporated in Supabase&rsquo;s data processing addendum.</li>
-<li><strong>Google LLC (USA and other countries where Google has data centres):</strong> used for Android text recognition, Japanese-language book search, and email you send us (Gmail). This relies on the Standard Contractual Clauses incorporated in Google&rsquo;s data processing terms.</li>
+<li><strong>Google LLC (USA and other countries where Google has data centres):</strong> used for Android text recognition, book title search when Rakuten Books or Open Library does not respond, and email you send us (Gmail). This relies on the Standard Contractual Clauses incorporated in Google&rsquo;s data processing terms.</li>
 <li><strong>RevenueCat, Inc. (USA):</strong> receives the anonymous customer number, store purchase records and device and connection information to verify purchases. This transfer relies on the Standard Contractual Clauses incorporated in RevenueCat&rsquo;s data processing addendum.</li>
 <li><strong>Cloudflare, Inc. (USA):</strong> delivers reading music from data centres near you, which may be outside your country. It receives only your IP address and connection details. This transfer relies on the Standard Contractual Clauses incorporated in Cloudflare&rsquo;s data processing addendum.</li>
 <li><strong>Anthropic, PBC (USA):</strong> receives only book information (title, author, ISBN, category) and the app language. No data identifying you is sent.</li>
@@ -214,7 +214,7 @@
 <li>November 8, 2026 — The page count and category filled in when a book is added now come from the National Library of Korea bibliographic API (Google Books if it has no page count) instead of Aladin (announced November 1, 2026).</li>
 <li>November 24, 2026 — Added the Android progress notification while reading, the Alarms &amp; reminders permission, and the notification permission request when starting without a target time on Android (announced November 17, 2026).</li>
 <li>December 1, 2026 — Added AI character drafts (Anthropic Claude; only book information is sent), purchase verification by RevenueCat (anonymous customer number, purchase records, transfer to the USA), anonymous accounts for likes without signing in, and notes on ratings, reviews and on-device tag suggestions (announced November 24, 2026).</li>
-<li>December 8, 2026 — Added reading music delivered from Cloudflare R2 (connection details sent, processor, international transfer); widened the backup for signed-in users to all records except photos (reading status, ratings, reading time, cats, characters and so on), keeping the previous backup and a backup device number; quote photos included in the exported file (announced December 1, 2026).</li>
+<li>December 8, 2026 — Added reading music delivered from Cloudflare R2 (connection details sent, processor, international transfer); widened the backup for signed-in users to all records except photos (reading status, ratings, reading time, cats, characters and so on), keeping the previous backup and a backup device number; quote photos included in the exported file; book title searches are now routed by the characters in the search term instead of the app language (Japanese search terms go to Rakuten Books in any app language, and Latin-letter searches in the Korean app go to both Kakao and Open Library) (announced December 1, 2026; the book search change announced December 2, 2026).</li>
 </ul>
 </article>
 <footer class="foot"><span>© 2026 NyangBit</span><a href="mailto:sokurihj@gmail.com">sokurihj@gmail.com</a></footer>
