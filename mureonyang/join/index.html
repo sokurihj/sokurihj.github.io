@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물어냥 공유 달력 초대 · 냥비트</title>
+<meta name="description" content="물어냥에서 같이 쓰는 달력에 초대받았어요.">
+<!-- 초대 링크는 검색에 나오면 안 된다. 링크를 보낼 때 미리보기 카드용 og만 둔다 -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="냥비트">
+<meta property="og:title" content="물어냥 공유 달력에 초대받았어요">
+<meta property="og:description" content="누르면 물어냥이 열리면서 같이 쓰는 달력에 참여해요.">
+<meta property="og:image" content="https://nyangnyangbit.com/assets/mureonyang.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<style>
+  /* 글꼴은 기기 기본 글꼴만 쓴다 (초대 링크는 빨리 떠야 한다) */
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: -apple-system, "Apple SD Gothic Neo", "Hiragino Sans", sans-serif;
+         background: #f2f2f4; color: #1d1d1f; }
+  main { width: min(360px, 88vw); text-align: center; padding: 32px 0; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 21px; margin: 18px 0 8px; }
+  p { font-size: 15px; line-height: 1.55; margin: 0 0 20px; color: #55555a; }
+  a.btn { display: block; box-sizing: border-box; width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 16px;
+          font-size: 16px; font-weight: 700; text-decoration: none; background: #1d1d1f; color: #fff; }
+  a.sub { background: transparent; color: #1d1d1f; border: 1.5px solid #c9c9ce; }
+  .hide { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #141416; color: #f2f2f4; }
+    p { color: #a1a1a8; }
+    a.btn { background: #f2f2f4; color: #141416; }
+    a.sub { background: transparent; color: #f2f2f4; border-color: #3a3a40; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/mureonyang.png" alt="">
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <a id="open" class="btn hide" href="#"></a>
+  <a id="store" class="btn sub hide" href="#"></a>
+</main>
+<script>
+(function () {
+  // 문구 (보는 사람의 언어: ko / ja / 그 밖에는 en)
+  var lang = (navigator.language || 'ko').slice(0, 2);
+  if (lang !== 'ko' && lang !== 'ja') lang = 'en';
+  var T = {
+    ko: { title: '물어냥 공유 달력에 초대받았어요', wait: '물어냥을 여는 중이에요…', kakao: '카카오톡 안에서는 앱이 바로 열리지 않아요. Safari로 옮기는 중이에요. 옮겨지지 않으면 오른쪽 아래(또는 위)의 ⋯ 메뉴에서 "Safari에서 열기"를 눌러 주세요.',
+          open: '물어냥에서 열기', store: '물어냥 받기', other: '물어냥은 아이폰·맥 앱이에요. 초대받은 아이폰이나 맥에서 이 링크를 열어 주세요.', bad: '올바른 초대 링크가 아니에요. 보낸 분께 링크를 다시 받아 주세요.' },
+    ja: { title: 'くわえにゃんの共有カレンダーに招待されました', wait: 'くわえにゃんを開いています…', kakao: 'KakaoTalk内ではアプリが直接開きません。Safariに移動しています。移動しない場合は、右下（または右上）の ⋯ メニューから「Safariで開く」を押してください。',
+          open: 'くわえにゃんで開く', store: 'くわえにゃんを入手', other: 'くわえにゃんはiPhone・Mac用のアプリです。招待されたiPhoneまたはMacでこのリンクを開いてください。', bad: '正しい招待リンクではありません。送り主からもう一度リンクを受け取ってください。' },
+    en: { title: "You're invited to a Fetch Cat shared calendar", wait: 'Opening Fetch Cat…', kakao: 'The app can\'t open directly inside KakaoTalk. Moving to Safari. If nothing happens, tap the ⋯ menu at the bottom right (or top) and choose "Open in Safari".',
+          open: 'Open in Fetch Cat', store: 'Get Fetch Cat', other: 'Fetch Cat is an iPhone and Mac app. Please open this link on the invited iPhone or Mac.', bad: 'This is not a valid invitation link. Please ask the sender for a new one.' }
+  }[lang];
+  var STORE = { ko: 'kr', ja: 'jp', en: 'us' }[lang];
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  document.title = T.title;
+  $('title').textContent = T.title;
+  var storeLink = $('store');
+  storeLink.textContent = T.store;
+  storeLink.href = 'https://apps.apple.com/' + STORE + '/app/id6830474898';
+
+  // 링크의 # 뒤에 담긴 iCloud 초대 주소를 꺼낸다. iCloud 주소가 아니면 쓰지 않는다
+  // (# 뒤는 브라우저가 서버로 보내지 않아서, 초대 주소는 우리 서버에 남지 않는다)
+  var share;
+  try {
+    var u = new URL(decodeURIComponent(location.hash.slice(1)));
+    if (u.protocol === 'https:' && (u.hostname === 'icloud.com' || u.hostname.endsWith('.icloud.com'))) share = u.href;
+  } catch (e) {}
+  if (!share) { $('text').textContent = T.bad; storeLink.classList.remove('hide'); return; }
+
+  var app = 'mureonyang://join?url=' + encodeURIComponent(share);
+  var open = $('open');
+  open.textContent = T.open;
+  open.href = app;
+
+  var isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (!isApple) { $('text').textContent = T.other; return; }
+
+  open.classList.remove('hide');
+  storeLink.classList.remove('hide');
+  if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    // 카카오톡 내부 브라우저는 앱을 못 열어서, 이 같은 페이지를 기본 브라우저(Safari)로 다시 열게 한다
+    $('text').textContent = T.kakao;
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  } else {
+    $('text').textContent = T.wait;
+    location.href = app;
+  }
+})();
+</script>
+</body>
+</html>
