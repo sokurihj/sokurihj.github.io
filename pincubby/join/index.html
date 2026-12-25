@@ -94,9 +94,13 @@
     $('text').textContent = T.kakao;
     location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
   } else {
-    $('text').textContent = T.wait;
-    location.href = app;
+    // 예전에 열어 둔 탭이 되살아나며 옛 초대로 앱을 열지 않게, 자동으로 여는 것은 탭에서 초대마다 한 번만
+    var opened = false;
+    try { opened = sessionStorage.getItem('opened') === share; sessionStorage.setItem('opened', share); } catch (e) {}
+    if (!opened) { $('text').textContent = T.wait; location.href = app; }
   }
+  // 같은 탭에서 # 뒤(초대)만 바뀌면 화면이 다시 읽히지 않아 옛 초대가 남는다
+  addEventListener('hashchange', function () { location.reload(); });
 })();
 </script>
 </body>
