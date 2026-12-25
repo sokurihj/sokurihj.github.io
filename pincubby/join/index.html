@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PinCubby 공유 달력 초대 · 냥비트</title>
-<meta name="description" content="PinCubby에서 같이 쓰는 달력 초대예요.">
+<title>PinCubby 함께 쓰기 초대 · 냥비트</title>
+<meta name="description" content="PinCubby 함께 쓰기 초대예요.">
 <!-- 초대 링크는 검색에 나오면 안 된다. 링크를 보낼 때 미리보기 카드용 og만 둔다 -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="냥비트">
-<meta property="og:title" content="PinCubby 공유 달력 초대">
-<meta property="og:description" content="누르면 PinCubby가 열리면서 같이 쓰는 달력에 참여해요.">
+<meta property="og:title" content="PinCubby 함께 쓰기 초대">
+<meta property="og:description" content="누르면 PinCubby가 열리면서 함께 쓰기에 참여해요.">
 <meta property="og:image" content="https://nyangnyangbit.com/assets/pincubby.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -52,11 +52,11 @@
   var lang = (navigator.language || 'ko').slice(0, 2);
   if (lang !== 'ko' && lang !== 'ja') lang = 'en';
   var T = {
-    ko: { title: 'PinCubby 공유 달력에 초대받았어요', wait: 'PinCubby를 여는 중이에요…', kakao: '카카오톡 안에서는 앱이 바로 열리지 않아요. Safari로 옮기는 중이에요. 옮겨지지 않으면 오른쪽 아래(또는 위)의 ⋯ 메뉴에서 "Safari에서 열기"를 눌러 주세요.',
+    ko: { title: 'PinCubby 함께 쓰기에 초대받았어요', wait: 'PinCubby를 여는 중이에요…', kakao: '카카오톡 안에서는 앱이 바로 열리지 않아요. Safari로 옮기는 중이에요. 옮겨지지 않으면 오른쪽 아래(또는 위)의 ⋯ 메뉴에서 "Safari에서 열기"를 눌러 주세요.',
           open: 'PinCubby에서 열기', store: 'PinCubby 받기', other: 'PinCubby는 아이폰·맥 앱이에요. 초대받은 아이폰이나 맥에서 이 링크를 열어 주세요.', bad: '올바른 초대 링크가 아니에요. 보낸 분께 링크를 다시 받아 주세요.' },
-    ja: { title: 'PinCubbyの共有カレンダーに招待されました', wait: 'PinCubbyを開いています…', kakao: 'KakaoTalk内ではアプリが直接開きません。Safariに移動しています。移動しない場合は、右下（または右上）の ⋯ メニューから「Safariで開く」を押してください。',
+    ja: { title: 'PinCubbyの「いっしょに使う」に招待されました', wait: 'PinCubbyを開いています…', kakao: 'KakaoTalk内ではアプリが直接開きません。Safariに移動しています。移動しない場合は、右下（または右上）の ⋯ メニューから「Safariで開く」を押してください。',
           open: 'PinCubbyで開く', store: 'PinCubbyを入手', other: 'PinCubbyはiPhone・Mac用のアプリです。招待されたiPhoneまたはMacでこのリンクを開いてください。', bad: '正しい招待リンクではありません。送り主からもう一度リンクを受け取ってください。' },
-    en: { title: "You're invited to a PinCubby shared calendar", wait: 'Opening PinCubby…', kakao: 'The app can\'t open directly inside KakaoTalk. Moving to Safari. If nothing happens, tap the ⋯ menu at the bottom right (or top) and choose "Open in Safari".',
+    en: { title: "You're invited to share together on PinCubby", wait: 'Opening PinCubby…', kakao: 'The app can\'t open directly inside KakaoTalk. Moving to Safari. If nothing happens, tap the ⋯ menu at the bottom right (or top) and choose "Open in Safari".',
           open: 'Open in PinCubby', store: 'Get PinCubby', other: 'PinCubby is an iPhone and Mac app. Please open this link on the invited iPhone or Mac.', bad: 'This is not a valid invitation link. Please ask the sender for a new one.' }
   }[lang];
   var STORE = { ko: 'kr', ja: 'jp', en: 'us' }[lang];
