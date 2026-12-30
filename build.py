@@ -195,6 +195,38 @@ APPS = [
               say='Who did you meet on your walk today, meow?',
               how='Photograph animals and plants and AI tells you what they are, then cuts out the star of the shot as a sticker for your album. Fill nine shelves, from Street Regulars to Winged Neighbors and Roadside Flowers. Start a walk and the places you pass light up on a dotted globe — tap a lit dot to see who you met that day.',
               note='The app is available in Korean, English and Japanese.')),
+
+ # 출시하면: hidden을 지우고 store에 App Store 주소를 넣는다
+ dict(slug='tockfilm', en_name='TockFilm', icon='assets/tockfilm.png', poster='#ffe9ad', hidden=True,
+      store=[],
+      shots={l: [f'assets/shots/tockfilm-{l}-{i}.webp' for i in range(1, 7)] for l in LANGS},
+      promise={
+        'ko': [('로그인 없이 바로 써요', '가입도 계정도 없어요. 열자마자 바로 찍어요.'), ('영상은 내 iPhone에만 저장돼요', '찍은 영상은 서버로 보내지 않아요. 완성한 영상은 사진 앱에 저장하거나 원하는 곳에 공유해요.'), ('모든 기능이 무료예요', '광고도 구독도 없어요. 마음에 들면 설정에서 후원할 수 있어요.')],
+        'ja': [('ログインなしですぐ使えます', '会員登録もアカウントも不要です。開いたらすぐ撮れます。'), ('動画はiPhoneの中だけに保存されます', '撮った動画はサーバーに送りません。完成した動画は「写真」に保存したり、好きなところに共有したりできます。'), ('すべての機能が無料です', '広告もサブスクもありません。気に入ったら、設定から応援できます。')],
+        'en': [('Use it without logging in', 'No sign-up, no account. Open it and start shooting.'), ('Your videos stay on your iPhone', 'Clips are never sent to a server. Save the finished film to Photos, or share it wherever you like.'), ('Every feature is free', 'No ads, no subscriptions. If you enjoy it, you can leave a tip in Settings.')],
+      },
+      free={'ko': '모든 기능 무료 · 광고 없음 · 로그인 필요 없음', 'ja': '全機能無料 · 広告なし · ログイン不要', 'en': 'Every feature free · No ads · No sign-in needed'},
+      alts={'ko': ['하루 몇 초, 영상 일기. 촬영 화면', '모으면 하루 한 편. 조각을 이어 만든 영상의 편집 화면', '날짜를 손글씨로. 글씨체와 색, 크기를 고르는 화면', '쓱 그리면 내 스티커. 영상에 강아지와 커피잔 스티커를 붙인 화면', '대충 찍어도 예쁜 구도. 음식에 맞춘 안내선이 나온 촬영 화면', '영상은 내 iPhone에만. 하루하루의 장면이 쌓인 달력'],
+            'ja': ['1日数秒の動画日記。撮影画面', '集めれば一日が一本に。クリップをつないだ動画の編集画面', '日付を手書き文字で。文字の種類や色、大きさを選ぶ画面', '囲むだけでステッカーに。犬とコーヒーカップのステッカーを貼った画面', '線に合わせてきれいな構図。料理用のガイド線が出た撮影画面', '動画はiPhoneの中だけ。毎日の場面がたまったカレンダー'],
+            'en': ['A few seconds. A video diary. The camera screen', 'Tiny clips, one daily film. The editing screen', 'Dates in handwriting. Choosing the lettering, color and size', 'Just circle it, it’s a sticker. Dog and coffee cup stickers on a video', 'Line up a lovely shot. The camera with a guide for food', 'Your videos stay on your iPhone. A calendar filled with daily scenes']},
+      legal={'privacy': {'ko': '/tockfilm/privacy.html', 'ja': '/ja/tockfilm/privacy.html', 'en': '/en/tockfilm/privacy.html'}},
+      faq={"ko": "<h3>무료로 쓸 수 있나요?</h3>\n<p>네, 모든 기능이 무료예요. 설정에 있는 후원은 선택이고, 후원해도 기능이 달라지지는 않아요.</p>\n<h3>찍은 영상은 어디에 저장되나요?</h3>\n<p>내 iPhone의 앱 안에 저장되고 서버로는 보내지 않아요. 앱을 지우면 앱 안의 영상도 함께 지워지니, 간직할 영상은 사진 앱에 저장해 주세요.</p>\n<h3>실수로 지운 영상을 되살릴 수 있나요?</h3>\n<p>네. 지난 기록 화면의 휴지통에서 30일 안에 되살릴 수 있어요.</p>\n<h3>동네 이름이나 걸음 수가 안 나와요</h3>\n<p>iPhone 설정 앱에서 TockFilm의 위치 권한과 동작 및 피트니스 권한이 켜져 있는지 확인해 주세요. 동네 이름은 인터넷에 연결되어 있어야 나오고, 걸음 수는 최근 7일까지만 넣을 수 있어요.</p>\n<h3>가로로도 찍을 수 있나요?</h3>\n<p>네. 세로로도 가로로도 찍을 수 있어요. 세로 영상과 가로 영상은 따로 만들어져요.</p>\n<h3>후원한 금액을 환불받고 싶어요</h3>\n<p>결제는 Apple이 처리해서 환불도 Apple에 요청해야 해요. <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>에서 신청할 수 있어요.</p>\n<h3>문의는 어디로 하나요?</h3>\n<p><a href=\"mailto:sokurihj@gmail.com\">sokurihj@gmail.com</a>으로 메일을 보내 주세요. iPhone 기종과 iOS 버전을 함께 적어 주시면 더 빨리 확인할 수 있어요.</p>",
+           "ja": "<h3>無料で使えますか？</h3>\n<p>はい、すべての機能を無料で使えます。設定にある応援は任意で、機能が変わることはありません。</p>\n<h3>撮った動画はどこに保存されますか？</h3>\n<p>iPhoneのアプリの中に保存され、サーバーには送りません。アプリを削除するとアプリの中の動画も消えるため、残したい動画は「写真」に保存してください。</p>\n<h3>間違えて消した動画は元に戻せますか？</h3>\n<p>はい。過去の記録の画面にあるゴミ箱から、30日以内なら元に戻せます。</p>\n<h3>場所の名前や歩数が出ません</h3>\n<p>iPhoneの「設定」アプリで、TockFilmの位置情報と「モーションとフィットネス」の許可がオンになっているかご確認ください。場所の名前にはインターネット接続が必要で、歩数を入れられるのは直近7日分までです。</p>\n<h3>横向きでも撮れますか？</h3>\n<p>はい。縦向きでも横向きでも撮れます。縦の動画と横の動画は別々に作られます。</p>\n<h3>応援した金額を返金してほしい</h3>\n<p>決済はAppleが行うため、返金もAppleにご請求ください。<a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>から申請できます。</p>\n<h3>お問い合わせ先はどこですか？</h3>\n<p><a href=\"mailto:sokurihj@gmail.com\">sokurihj@gmail.com</a>までメールをお送りください。iPhoneの機種とiOSのバージョンを添えていただくと、より早く確認できます。</p>",
+           "en": "<h3>Is it free?</h3>\n<p>Yes, every feature is free. Tips in Settings are optional and don’t unlock anything.</p>\n<h3>Where are my videos stored?</h3>\n<p>Inside the app on your iPhone. They’re never sent to a server. Deleting the app also deletes the videos inside it, so save the ones you want to keep to Photos.</p>\n<h3>Can I get back a clip I deleted by mistake?</h3>\n<p>Yes. You can restore it within 30 days from the trash on the past days screen.</p>\n<h3>The place name or step count isn’t showing</h3>\n<p>In the iPhone Settings app, check that Location and Motion &amp; Fitness are turned on for TockFilm. Place names need an internet connection, and steps are available only for the last 7 days.</p>\n<h3>Can I shoot in landscape?</h3>\n<p>Yes. You can shoot tall or wide. Tall clips and wide clips are made into separate videos.</p>\n<h3>How do I get a refund for a tip?</h3>\n<p>Apple processes all payments, so refunds are requested from Apple at <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>.</p>\n<h3>How do I contact you?</h3>\n<p>Email <a href=\"mailto:sokurihj@gmail.com\">sokurihj@gmail.com</a>. Including your iPhone model and iOS version helps us look into it faster.</p>"},
+      meta={'released': '', 'platform': 'iOS', 'price': {'ko': '무료 · 후원은 선택', 'ja': '無料 · 応援は任意', 'en': 'Free · optional tips'}},
+      pills=['iPhone · iOS 17+', '한국어 · English · 日本語'],
+      ko=dict(name='TockFilm', kind='브이로그 카메라', lead='하루에 몇 초씩만 톡 찍어요. 짧은 조각이 모이면 하루가 영상 한 편이 돼요.',
+              say='오늘은 어떤 순간을 남길 거냥',
+              how='0.5초부터 10초까지 원하는 길이로 찍으면, 조각을 이어 하루를 영상 한 편으로 만들어요. 찍은 날짜와 시간, 동네 이름, 걸음 수, 짧은 메모를 손글씨로 얹고 글씨체와 색, 크기, 자리도 바꿔요. 영상이나 사진 속 물건에 동그라미를 그리면 스티커가 돼요. 음식, 소품, 인물, 풍경에 맞는 안내선이 구도를 도와주고, 안내선은 영상에 남지 않아요. 지난 하루는 달력에서 열어 다시 영상으로 만들 수 있어요.',
+              note=''),
+      ja=dict(name='TockFilm', kind='Vlogカメラ', lead='一日に数秒ずつ、トックと撮るだけ。短いクリップを集めると、一日が一本の動画になります。',
+              say='今日はどんな瞬間を残すにゃ',
+              how='0.5秒から10秒まで好きな長さで撮ると、クリップをつないで一日を一本の動画にします。撮った日付と時刻、場所の名前、歩数、短いメモを手書き文字で入れられ、文字の種類や色、大きさ、位置も変えられます。動画や写真の中のものを丸で囲むと、ステッカーになります。料理、小物、人物、風景に合わせたガイド線が構図を助け、ガイド線は動画には残りません。過去の日はカレンダーから開いて、もう一度動画にできます。',
+              note='アプリは韓国語・英語・日本語に対応しています。'),
+      en=dict(name='TockFilm', kind='Vlog camera', lead='Shoot just a few seconds at a time. Tiny clips add up to one little film of your day.',
+              say='Which moment will you keep today, meow?',
+              how='Pick a clip length from 0.5 to 10 seconds, and TockFilm joins your clips into one film of your day. Add the date and time, the place, your steps or a short note in handwriting, and change the lettering, color, size and position. Circle something in a video or photo to turn it into a sticker. On-screen guides for food, small items, people and views help you frame the shot, and they never appear in your video. Open any past day from the calendar and make its video again.',
+              note='The app is available in Korean, English and Japanese.')),
 ]
 
 SITE = 'https://nyangnyangbit.com'
