@@ -1,6 +1,6 @@
 /* 냥비트 — 흰 바탕의 깔끔한 앱 작업실 사이트.
    꾸밈 대신 여백과 글자로 정리하고, 색은 앱 아이콘 포스터(앱마다 --poster)와 앱 화면에만 쓴다.
-   움직이는 장치는 둘: 고른 앱 카드 뒤로 빼꼼하는 고양이, 발자국(PC 마우스·폰 스크롤, main.js).
+   움직이는 장치는 셋: 고른 앱 카드 뒤로 빼꼼하는 고양이, 첫 화면의 입체 카드, 발자국(PC 마우스·폰 스크롤, main.js).
    밤 모드: <html data-theme="dark">(theme.js가 정한다). 색은 아래 이름표만 바꾼다. */
 :root {
   --bg: #ffffff;
@@ -107,8 +107,75 @@ a.card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 12px 26px
 .cards.small { grid-template-columns: repeat(auto-fill, minmax(170px, 200px)); gap: 40px 28px; }
 .cards.small .card .lab b { font-size: 18px; }
 /* 빼꼼 고양이 — 카드 뒤(z-index 1)에 깔려 윗변 위로 얼굴과 손만 보인다 */
-.sitter { position: absolute; left: 0; top: 0; width: 76px; height: auto; z-index: 1; pointer-events: none; }
+.sitter { position: absolute; left: 0; top: 0; width: 76px; height: auto; z-index: 1; pointer-events: none; visibility: hidden; /* 자리가 정해지면 main.js가 보인다 */ }
 .cards.small .sitter { width: 60px; }
+
+/* ── 입체 카드: --rx·--ry(기울기, 도)를 main.js가 바꾼다. 가만히 있을 때도 살짝 틀어져 있어 두께가 보인다 ── */
+@property --rx { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ry { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --lift { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --press { syntax: '<number>'; inherits: true; initial-value: 1; }
+.home .card {
+  --rx: 5; --ry: -9; --lift: 0px; --press: 1;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --side: color-mix(in srgb, var(--paper) 82%, #6b6252);
+  transform: perspective(900px) translateY(var(--lift)) rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg)) rotate(var(--rot, 0deg)) scale(var(--press));
+  transform-style: preserve-3d;
+  /* transform 자체에는 전환을 걸지 않는다 — 아래 값들이 이미 부드럽게 바뀌어서, 겹치면 매 순간 다시 시작돼 늦게 따라온다 */
+  transition: --rx 260ms var(--ease-out), --ry 260ms var(--ease-out), --lift 260ms var(--ease-out), --press 160ms var(--ease-out);
+  /* 종이 두께(기운 반대쪽으로 겹친 옆면) + 바닥 그림자 */
+  box-shadow:
+    calc(var(--ry) * -0.12px) calc(var(--rx) * 0.12px) 0 var(--side),
+    calc(var(--ry) * -0.24px) calc(var(--rx) * 0.24px) 0 var(--side),
+    calc(var(--ry) * -0.36px) calc(var(--rx) * 0.36px) 0 var(--side),
+    calc(var(--ry) * -1.4px) 22px 34px rgba(30, 25, 15, 0.2);
+}
+.home .card:nth-child(even) { --ry: 9; }
+.home a.card:focus-visible { --lift: -8px; }
+.home a.card:active { --press: 0.97; }
+.home .card .win { transform-style: preserve-3d; }
+/* 아이콘: 사진 위로 떠 있는 도톰한 블록 */
+.home .card .win img {
+  --edge: color-mix(in srgb, var(--poster) 66%, #4a3f33);
+  transform: translateZ(42px);
+  box-shadow:
+    calc(var(--ry) * -0.14px) calc(var(--rx) * 0.14px + 1px) 0 var(--edge),
+    calc(var(--ry) * -0.28px) calc(var(--rx) * 0.28px + 2px) 0 var(--edge),
+    calc(var(--ry) * -0.42px) calc(var(--rx) * 0.42px + 3px) 0 var(--edge),
+    calc(var(--ry) * -0.56px) calc(var(--rx) * 0.56px + 4px) 0 var(--edge),
+    calc(var(--ry) * -1.8px) 24px 22px rgba(0, 0, 0, 0.24);
+}
+.home .card .q { transform: translateZ(36px); }
+.home .card .lab { transform: translateZ(18px); }
+.home .card .tape { transform: translateX(-50%) translateZ(8px) rotate(var(--tape-rot, -3deg)); }
+/* 마우스를 따라 스치는 빛 */
+.home a.card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateZ(44px) scale(0.95);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.38), transparent 55%);
+  opacity: 0; transition: opacity 260ms;
+}
+/* 폰은 누른 카드를 '올려 둔' 것으로 쳐서 떠오른 채 남는다 — 마우스가 있을 때만 */
+@media (hover: hover) and (pointer: fine) {
+  .home a.card:hover { --lift: -8px; }
+  .home a.card:hover::after { opacity: 1; }
+}
+:root[data-theme='dark'] .home a.card::after { background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.2), transparent 55%); }
+/* 첫 화면에 들어오면 카드가 한 장씩 놓이고 테이프가 붙는다. 놓이는 동안에도 누를 수 있다 */
+@keyframes card-drop { 0% { opacity: 0; translate: 0 -18px; scale: 1.06; } 45% { opacity: 1; } }
+@keyframes tape-stick { from { opacity: 0; scale: 1.25; } }
+.home .card { animation: card-drop 420ms var(--ease-out) var(--wait, 300ms) backwards; }
+.home .card .tape { animation: tape-stick 200ms var(--ease-out) calc(var(--wait, 300ms) + 220ms) backwards; }
+.home .card:nth-child(1) { --wait: 0ms; }
+.home .card:nth-child(2) { --wait: 60ms; }
+.home .card:nth-child(3) { --wait: 130ms; }
+.home .card:nth-child(4) { --wait: 180ms; }
+.home .card:nth-child(5) { --wait: 250ms; }
+/* 동작 줄이기: 자리는 그대로, 빛만 은은하게 */
+@media (prefers-reduced-motion: reduce) {
+  .home .card { transition: none; animation: none; }
+  .home .card .tape { animation: none; }
+  .home a.card:is(:hover, :focus-visible) { --lift: 0px; }
+}
 
 /* ── 앱 페이지: 왼쪽 설명(스크롤해도 따라옴) / 오른쪽 포스터·화면 ── */
 .proj { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 64px; align-items: start; }

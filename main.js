@@ -1,4 +1,4 @@
-// 냥비트 사이트의 움직임 — ① 고정 머리말 밑줄 ② 고른 앱 폴라로이드 뒤로 빼꼼하는 고양이 ③ 발자국(PC 마우스·폰 스크롤).
+// 냥비트 사이트의 움직임 — ① 고정 머리말 밑줄 ② 고른 앱 폴라로이드 뒤로 빼꼼하는 고양이 ③ 첫 화면의 입체 카드 ④ 발자국(PC 마우스·폰 스크롤).
 // 내용은 HTML에 이미 있고(build.py가 언어별로 만든다), 여기서는 동작만 붙인다.
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,7 +54,7 @@ document.querySelectorAll('.shots').forEach((strip) => {
 document.querySelectorAll('.cards').forEach((wrap) => {
   const sitter = wrap.querySelector('.sitter');
   const cards = [...wrap.querySelectorAll('.card')];
-  let seat = null;
+  let seat = null, quick = false; // quick: 폰에서 누른 것 — 곧 페이지가 넘어가니 빨리 빼꼼한다
   function spotFor(card) {
     const box = wrap.getBoundingClientRect();
     const r = card.getBoundingClientRect();
@@ -64,15 +64,23 @@ document.querySelectorAll('.cards').forEach((wrap) => {
   const at = (p, dy = 0) => `translate(${p.x}px, ${p.y + dy}px)`;
   function peekAt(card, first = false) {
     if (!card || (seat === card && !first)) return;
-    const from = seat && !first ? spotFor(seat) : null;
+    // 옮겨 가는 도중에 다른 카드를 고르면, 지금 보이는 그 자리에서 가장 가까운 카드 뒤로 숨는다(순간이동 방지)
+    let from = null;
+    if (seat && !first) {
+      const m = new DOMMatrixReadOnly(getComputedStyle(sitter).transform);
+      const far = (p) => Math.hypot(p.x - m.e, p.y - m.f);
+      const near = cards.map(spotFor).reduce((a, b) => (far(b) < far(a) ? b : a));
+      from = { x: m.e, y: m.f, down: near.y + near.hide - m.f };
+    }
     seat = card;
     const to = spotFor(card);
+    sitter.style.visibility = 'visible';
     sitter.getAnimations().forEach((a) => a.cancel());
     sitter.style.transform = at(to);
     if (reduced) return;
-    const frames = from ? [{ transform: at(from) }, { transform: at(from, from.hide), offset: 0.3 }] : [];
+    const frames = from ? [{ transform: at(from) }, { transform: at(from, from.down), offset: 0.3 }] : [];
     frames.push({ transform: at(to, to.hide), offset: from ? 0.31 : 0 }, { transform: at(to, -5), offset: 0.85 }, { transform: at(to) });
-    sitter.animate(frames, { duration: from ? 640 : 520, easing: 'ease-out' });
+    sitter.animate(frames, { duration: quick ? 300 : from ? 640 : 520, easing: 'ease-out' });
   }
   cards.forEach((card) => {
     card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') peekAt(card); });
@@ -80,20 +88,60 @@ document.querySelectorAll('.cards').forEach((wrap) => {
     // 폰: 호버가 없으니 누르면 고양이가 먼저 옮겨 가 빼꼼한 뒤 페이지로 넘어간다(이미 앉은 카드는 바로 넘어감).
     // 자리 비교는 누른 순간에 해 둔다 — 탭하면 focus가 먼저 와서 click 때는 고양이가 이미 이 카드에 있다.
     let touched = false;
-    card.addEventListener('pointerdown', (e) => { touched = e.pointerType !== 'mouse' && seat !== card; });
+    card.addEventListener('pointerdown', (e) => { quick = e.pointerType !== 'mouse'; touched = quick && seat !== card; });
     card.addEventListener('click', (e) => {
       if (!touched || reduced) return;
       peekAt(card);
       if (!card.href) return; // "다음 앱" 카드는 링크가 아니라 빼꼼만
       e.preventDefault();
-      setTimeout(() => { location.href = card.href; }, 640);
+      setTimeout(() => { location.href = card.href; }, 300);
     });
   });
   addEventListener('resize', () => { if (seat) sitter.style.transform = at(spotFor(seat)); });
-  // 그림 크기를 알아야 자리를 계산할 수 있다.
-  const start = () => peekAt(cards[0], true);
-  sitter.complete ? start() : sitter.addEventListener('load', start, { once: true });
+  // 그림 크기를 알아야 자리를 계산할 수 있다. 보이는 그림은 CSS(content)가 낮·밤에 맞춰 바꿔 끼운 것이라
+  // load 신호로는 알 수 없어서(높이 0으로 계산돼 카드 뒤에 숨었다), 실제 높이가 생길 때까지 지켜본다.
+  const sized = new ResizeObserver(() => {
+    if (!sitter.offsetHeight) return;
+    sized.disconnect();
+    // 첫 카드가 다 놓인 뒤에 자리를 잰다
+    Promise.allSettled(cards[0].getAnimations().map((a) => a.finished)).then(() => peekAt(seat || cards[0], true));
+  });
+  sized.observe(sitter);
 });
+
+// ── 입체 카드: PC는 마우스 쪽으로, 폰은 스크롤 위치에 따라 기운다 ──
+{
+  const cards = [...document.querySelectorAll('.home .card')];
+  const tilt = (card, rx, ry) => { card.style.setProperty('--rx', rx); card.style.setProperty('--ry', ry); };
+  if (!reduced) cards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      tilt(card, (0.5 - y) * 26, (x - 0.5) * 30);
+      card.style.setProperty('--gx', x * 100 + '%');
+      card.style.setProperty('--gy', y * 100 + '%');
+    });
+    card.addEventListener('pointerleave', () => ['--rx', '--ry'].forEach((p) => card.style.removeProperty(p)));
+  });
+  if (!reduced && matchMedia('(hover: none)').matches) {
+    // 화면 위쪽 카드는 뒤로, 아래쪽 카드는 앞으로 눕는다. 좌우 기울기는 CSS 기본값 그대로
+    // 화면을 새로 그릴 때 한 번만, 위치를 모두 잰 다음 보이는 카드만 바꾼다(재고 바꾸기를 번갈아 하면 버벅인다)
+    let waiting = false;
+    const roll = () => {
+      waiting = false;
+      const spots = cards.map((card) => card.getBoundingClientRect());
+      spots.forEach((r, i) => {
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (r.top + r.height / 2) / innerHeight - 0.5;
+        cards[i].style.setProperty('--rx', Math.max(-1, Math.min(1, p * 2)) * -14);
+      });
+    };
+    addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(roll); } }, { passive: true });
+    roll();
+    addEventListener('touchstart', () => {}, { passive: true }); // 아이폰 사파리는 이게 있어야 누르는 느낌(:active)이 켜진다
+  }
+}
 
 // ── 발자국 ──
 const PAW = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5.6" ry="4.8"/><circle cx="5.2" cy="9.6" r="2.3"/><circle cx="9.4" cy="5.6" r="2.4"/><circle cx="14.6" cy="5.6" r="2.4"/><circle cx="18.8" cy="9.6" r="2.3"/></svg>';
